@@ -4,52 +4,63 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leucent — About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="top-stripe"></div>
-  <header class="nav">
-    <div class="wrap nav-row">
-      <a class="brand" href="index.html">
-        <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
-          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0f172a"/>
-          <path d="M12 11V27H28" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18 22L28 12M28 12H20M28 12V20" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="12" cy="11" r="2.5" fill="#ef4444"/>
-        </svg>
+  <div class="top-bar"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="Leucent%20Logo.png" alt="Leucent Logo" />
         <span>LEUCENT</span>
-        <span class="brand-sub">About</span>
+        <span class="page-tag">About</span>
       </a>
-      <nav class="links">
+      <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="products.html">Products</a>
         <a href="docs.html">Docs</a>
         <a href="team.html">Team</a>
-        <a class="active" href="about.html">About</a>
+        <a class="active-about" href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a class="btn btn-dark" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <section class="banner banner-about">
-    <div class="wrap">
-      <span class="kicker k-green">About Leucent</span>
-      <h1>Bright, practical <span class="grad-text">security tooling</span></h1>
-      <p class="lead">Built to make repository checks fast, readable, and easy to adopt.</p>
+  <section class="page-hero hero-about">
+    <div class="container">
+      <span class="badge badge-yellow">About • Mission</span>
+      <h1>Why <span class="grad-text">Leucent</span> exists</h1>
+      <p class="lead">Security tooling should be fast, bright, and obvious—not buried behind slow setups or confusing dashboards.</p>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap grid-2">
-      <div class="box"><h3>Our Approach</h3><p>Keep security checks lightweight and clear—using red, yellow, and green signals so developers see what matters immediately.</p></div>
-      <div class="box"><h3>Repository Home</h3><p>All active scanner code and action definitions live in <code>leucent-defender</code>.</p></div>
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card card-top-yellow">
+        <h3>Signal Over Noise</h3>
+        <p>Our red, yellow, and green palette reflects how security feedback should work: urgent risks stand out, warnings stay clear, and clean builds give instant confidence.</p>
+      </div>
+      <div class="card card-top-green">
+        <h3>Built for Developers</h3>
+        <p>Everything starts from practical workflows—keeping <code>scanner.py</code>, <code>action.yml</code>, and documentation straightforward for everyday engineering work.</p>
+      </div>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="wrap footer-row"><strong>LEUCENT</strong><span>About</span><span>© 2026 Leucent</span></div>
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img src="Leucent%20Logo.png" alt="Leucent Logo" />
+        <span>LEUCENT</span>
+      </div>
+      <div>About • Leucent Mission</div>
+      <div>© 2026 Leucent</div>
+    </div>
   </footer>
 </body>
 </html>
