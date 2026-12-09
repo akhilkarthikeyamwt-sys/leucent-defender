@@ -3,130 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Founding Team — Leucent</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Leucent — Founding Team</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <style>
-    .avatar-ring {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      margin-bottom: 16px;
-      border: 2px solid var(--border-light);
-    }
-
-    .ring-red { background: #fef2f2; color: var(--brand-red); border-color: #fecaca; }
-    .ring-yellow { background: #fffbeb; color: #d97706; border-color: #fde68a; }
-    .ring-green { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
-
-    .role-meta {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-  </style>
 </head>
 <body>
-  <div class="brand-bar"></div>
-
-  <header>
-    <div class="container nav-inner">
-      <a href="index.html" class="logo-group">
-        <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
-          <defs>
-            <linearGradient id="gTeam" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ef4444" />
-              <stop offset="50%" stop-color="#f59e0b" />
-              <stop offset="100%" stop-color="#10b981" />
-            </linearGradient>
-          </defs>
-          <path d="M14 14V44C14 48.4183 17.5817 52 22 52H50" stroke="url(#gTeam)" stroke-width="8" stroke-linecap="round" />
-          <path d="M26 38L48 16M48 16H34M48 16V30" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M24 26L34 16" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+  <div class="top-stripe"></div>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0f172a"/>
+          <path d="M12 11V27H28" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 22L28 12M28 12H20M28 12V20" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="11" r="2.5" fill="#ef4444"/>
         </svg>
         <span>LEUCENT</span>
+        <span class="brand-sub">Team</span>
       </a>
-
-      <nav class="nav-links">
+      <nav class="links">
         <a href="index.html">Home</a>
         <a href="products.html">Products</a>
         <a href="docs.html">Docs</a>
-        <a href="team.html" class="active">Team</a>
+        <a class="active" href="team.html">Team</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-primary">GitHub</a>
+        <a class="btn btn-dark" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <div class="page-hero">
-    <div class="container">
-      <span class="badge badge-green">FOUNDATIONAL TEAM</span>
-      <h1>The builders behind <span class="gradient-text">Leucent</span></h1>
-      <p>Our core organization owners driving security scanner architecture, GitHub Actions workflows, and developer experience.</p>
-    </div>
-  </div>
-
-  <section>
-    <div class="container">
-      <div class="grid-3">
-        <div class="card">
-          <div class="avatar-ring ring-red">AK</div>
-          <span class="badge badge-red">FOUNDER & LEAD</span>
-          <h3>Akhil Karthikeya</h3>
-          <div class="role-meta">Organization Owner • Architecture & Scanner Engine</div>
-          <p>Leads the Leucent rebrand, core repository architecture, and security scanning logic behind <code>leucent-defender</code>.</p>
-        </div>
-
-        <div class="card">
-          <div class="avatar-ring ring-yellow">CI</div>
-          <span class="badge badge-yellow">CORE MAINTAINER</span>
-          <h3>CI/CD & Automation Lead</h3>
-          <div class="role-meta">Organization Owner • GitHub Actions & Workflows</div>
-          <p>Maintains <code>action.yml</code> pipelines, automated checks, and fast CI feedback loops across repositories.</p>
-        </div>
-
-        <div class="card">
-          <div class="avatar-ring ring-green">DX</div>
-          <span class="badge badge-green">CORE MAINTAINER</span>
-          <h3>Rulesets & Developer Experience</h3>
-          <div class="role-meta">Organization Owner • Policies, Docs & Web</div>
-          <p>Shapes rule clarity, documentation, and the Leucent web presence so teams can onboard in minutes.</p>
-        </div>
-      </div>
+  <section class="banner banner-team">
+    <div class="wrap">
+      <span class="kicker k-yellow">Founding Team</span>
+      <h1>People Building <span class="grad-text">Leucent</span></h1>
+      <p class="lead">Core owners guiding scanner development, workflows, and the Leucent brand.</p>
     </div>
   </section>
 
-  <section class="section-alt">
-    <div class="container grid-2">
-      <div class="card">
-        <h3>How Our Organization Operates</h3>
-        <p style="margin-bottom: 14px;">All core repositories—including <code>leucent-defender</code>—live under our GitHub Organization so foundational team members have clear ownership, shared visibility, and clean release workflows.</p>
-        <a href="products.html" class="btn btn-secondary">Explore Our Repositories →</a>
-      </div>
-
-      <div class="card">
-        <h3>Want to Collaborate or Reach Out?</h3>
-        <p style="margin-bottom: 14px;">Have feedback on our scanner rules, want to report an issue, or looking to connect with the founding team?</p>
-        <a href="contact.html" class="btn btn-primary">Get in Touch →</a>
-      </div>
+  <section class="sec">
+    <div class="wrap grid-3">
+      <div class="box"><span class="kicker k-red">Owner</span><h3>Akhil Karthikeya</h3><p>Founder • Scanner architecture & repository lead.</p></div>
+      <div class="box"><span class="kicker k-yellow">Owner</span><h3>CI/CD Lead</h3><p>GitHub Actions workflows & automation checks.</p></div>
+      <div class="box"><span class="kicker k-green">Owner</span><h3>Security & DX</h3><p>Scan rules, documentation & developer experience.</p></div>
     </div>
   </section>
 
-  <footer>
-    <div class="container footer-inner">
-      <div style="font-weight: 700; color: var(--text-primary);">LEUCENT</div>
-      <div>Automated Security & Developer Tooling</div>
-      <div>© 2026 Leucent. All rights reserved.</div>
-    </div>
+  <footer class="footer">
+    <div class="wrap footer-row"><strong>LEUCENT</strong><span>Founding Team</span><span>© 2026 Leucent</span></div>
   </footer>
 </body>
 </html>
