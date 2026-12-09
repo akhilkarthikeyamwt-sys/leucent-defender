@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Leucent</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="brand-bar"></div>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo-group">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="g1" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ef4444" />
+              <stop offset="50%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+          </defs>
+          <path d="M14 14V44C14 48.4183 17.5817 52 22 52H50" stroke="url(#g1)" stroke-width="8" stroke-linecap="round" />
+          <path d="M26 38L48 16M48 16H34M48 16V30" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M24 26L34 16" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <span>LEUCENT</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="docs.html">Docs</a>
+        <a href="about.html">About</a>
+        <a href="https://github.com" target="_blank" class="btn btn-primary">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="container">
+      <span class="badge badge-green">OPEN-SOURCE SUITE</span>
+      <h1>Security tools built for <span class="gradient-text">modern repositories</span></h1>
+      <p>Explore the modular tools powering automated code scanning, secret detection, and CI/CD protection under the Leucent organization.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container grid-2">
+      <div class="card">
+        <span class="badge badge-red">FLAGSHIP • ACTIVE</span>
+        <h3>leucent-defender</h3>
+        <p style="margin-bottom: 16px;">Automated security scanner and native GitHub Action powered by <code>scanner.py</code> and <code>action.yml</code>. Blocks leaked credentials and risky code patterns before pull requests merge.</p>
+        <ul style="margin-left: 18px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.8;">
+          <li>Zero-config GitHub Actions integration</li>
+          <li>Traffic-light severity reporting (Red / Yellow / Green)</li>
+          <li>Fast Python execution with minimal overhead</li>
+        </ul>
+        <a href="docs.html" class="btn btn-primary">View Setup Guide</a>
+      </div>
+
+      <div class="card">
+        <span class="badge badge-yellow">CORE UTILITIES</span>
+        <h3>leucent-core</h3>
+        <p style="margin-bottom: 16px;">Shared rule definitions, custom regex signatures, and local pre-commit hooks designed to keep multi-repository teams aligned on security standards.</p>
+        <ul style="margin-left: 18px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.8;">
+          <li>Pre-commit hook templates for local developer machines</li>
+          <li>Centralized YAML policy configuration</li>
+          <li>Designed for GitHub Organization rollouts</li>
+        </ul>
+        <a href="docs.html" class="btn btn-secondary">Read Documentation</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div style="font-weight: 700; color: var(--text-primary);">LEUCENT</div>
+      <div>Automated Security & Developer Tooling</div>
+      <div>© 2026 Leucent. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
