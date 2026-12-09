@@ -4,53 +4,73 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leucent — Founding Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="top-stripe"></div>
-  <header class="nav">
-    <div class="wrap nav-row">
-      <a class="brand" href="index.html">
-        <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
-          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0f172a"/>
-          <path d="M12 11V27H28" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18 22L28 12M28 12H20M28 12V20" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="12" cy="11" r="2.5" fill="#ef4444"/>
-        </svg>
+  <div class="top-bar"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="Leucent%20Logo.png" alt="Leucent Logo" />
         <span>LEUCENT</span>
-        <span class="brand-sub">Team</span>
+        <span class="page-tag">Team</span>
       </a>
-      <nav class="links">
+      <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="products.html">Products</a>
         <a href="docs.html">Docs</a>
-        <a class="active" href="team.html">Team</a>
+        <a class="active-team" href="team.html">Team</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a class="btn btn-dark" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <section class="banner banner-team">
-    <div class="wrap">
-      <span class="kicker k-yellow">Founding Team</span>
-      <h1>People Building <span class="grad-text">Leucent</span></h1>
-      <p class="lead">Core owners guiding scanner development, workflows, and the Leucent brand.</p>
+  <section class="page-hero hero-team">
+    <div class="container">
+      <span class="badge badge-yellow">Team • Foundational Group</span>
+      <h1>The <span class="grad-text">Founding Team</span></h1>
+      <p class="lead">Core builders leading scanner design, automation workflows, and the Leucent brand.</p>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap grid-3">
-      <div class="box"><span class="kicker k-red">Owner</span><h3>Akhil Karthikeya</h3><p>Founder • Scanner architecture & repository lead.</p></div>
-      <div class="box"><span class="kicker k-yellow">Owner</span><h3>CI/CD Lead</h3><p>GitHub Actions workflows & automation checks.</p></div>
-      <div class="box"><span class="kicker k-green">Owner</span><h3>Security & DX</h3><p>Scan rules, documentation & developer experience.</p></div>
+  <section class="section">
+    <div class="container grid-3">
+      <div class="card card-top-red">
+        <div class="avatar avatar-red">AK</div>
+        <span class="badge badge-red">Founder</span>
+        <h3>Akhil Karthikeya</h3>
+        <p>Leads Leucent vision, core architecture, and <code>scanner.py</code> development.</p>
+      </div>
+      <div class="card card-top-yellow">
+        <div class="avatar avatar-yellow">CI</div>
+        <span class="badge badge-yellow">Automation</span>
+        <h3>Workflows & CI Lead</h3>
+        <p>Focuses on <code>action.yml</code> execution, reliability, and pull request checks.</p>
+      </div>
+      <div class="card card-top-green">
+        <div class="avatar avatar-green">DX</div>
+        <span class="badge badge-green">Rules & Web</span>
+        <h3>Security & Experience Lead</h3>
+        <p>Shapes scan rules, clear documentation, and the Leucent web experience.</p>
+      </div>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="wrap footer-row"><strong>LEUCENT</strong><span>Founding Team</span><span>© 2026 Leucent</span></div>
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img src="Leucent%20Logo.png" alt="Leucent Logo" />
+        <span>LEUCENT</span>
+      </div>
+      <div>Founding Team • Leucent</div>
+      <div>© 2026 Leucent</div>
+    </div>
   </footer>
 </body>
 </html>
