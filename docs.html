@@ -33,18 +33,60 @@
 
   <section class="page-hero hero-docs">
     <div class="container">
-      <span class="badge badge-green">Docs • Integration Guide</span>
-      <h1>Run <span class="grad-text">leucent-defender</span> in CI</h1>
-      <p class="lead">Add a GitHub Actions workflow file to scan pushes and pull requests automatically.</p>
+      <span class="badge badge-green">Docs • Developer Security Tool</span>
+      <h1>Technical <span class="grad-text">Documentation</span></h1>
+      <p class="lead">Integrate <code>leucent-defender</code> into your engineering workflow to automate repository scanning, enforce technical standards, and surface security signals before code ships.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#quickstart">CI/CD Quickstart</a>
+        <a class="btn btn-secondary" href="#cli">Local CLI Usage</a>
+      </div>
     </div>
   </section>
 
+  <!-- Architecture & Components -->
   <section class="section">
     <div class="container">
-      <div class="card card-top-green" style="margin-bottom:28px;">
-        <h3>GitHub Actions Workflow</h3>
-        <p>Create <code>.github/workflows/leucent.yml</code> in your target repository:</p>
-        <pre>name: Leucent Defender
+      <div class="section-head">
+        <h2>System Architecture</h2>
+        <p>Core components powering Leucent's Developer Security Tool inside your repositories.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-top-red">
+          <span class="badge badge-red">01 / Engine</span>
+          <h3>scanner.py</h3>
+          <p>Lightweight Python scanning engine that inspects source files, configurations, and commits for exposed credentials and high-risk patterns.</p>
+        </div>
+
+        <div class="card card-top-yellow">
+          <span class="badge badge-yellow">02 / Automation</span>
+          <h3>action.yml</h3>
+          <p>Composite GitHub Action wrapper that executes automated security checks on every push and pull request with zero external dependencies.</p>
+        </div>
+
+        <div class="card card-top-green">
+          <span class="badge badge-green">03 / Governance</span>
+          <h3>Policy Enforcement</h3>
+          <p>Structured exit codes and severity tiers designed to uphold consistent engineering standards across institutional repositories.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quickstart & Local CLI -->
+  <section id="quickstart" class="section section-subtle">
+    <div class="container">
+      <div class="section-head">
+        <h2>Integration & Execution</h2>
+        <p>Deploy automated checks in GitHub Actions or run scans directly from your local terminal.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-top-green">
+          <span class="badge badge-green">Recommended • CI/CD</span>
+          <h3>GitHub Actions Workflow</h3>
+          <p>Add <code>.github/workflows/leucent.yml</code> to trigger automated repository scans on pushes and pull requests:</p>
+          <pre>name: Leucent Defender
 
 on:
   push:
@@ -53,31 +95,60 @@ on:
     branches: [ main ]
 
 jobs:
-  scan:
+  security-scan:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Run Leucent Defender
         uses: akhilkarthikeyamwt-sys/leucent-defender@main</pre>
+        </div>
+
+        <div id="cli" class="card card-top-yellow">
+          <span class="badge badge-yellow">Local • Terminal</span>
+          <h3>Command-Line Execution</h3>
+          <p>Run <code>scanner.py</code> locally before opening a pull request to verify repository health early:</p>
+          <pre># Clone the scanner repository
+git clone https://github.com/akhilkarthikeyamwt-sys/leucent-defender.git
+
+# Run against your target project directory
+python leucent-defender/scanner.py --target ./src --strict</pre>
+          <ul class="feature-list">
+            <li><span class="dot-sm" style="background:#ef4444;"></span> <code>--target</code> specifies the directory or file path to audit</li>
+            <li><span class="dot-sm" style="background:#f59e0b;"></span> <code>--strict</code> treats warnings as non-zero exit checks</li>
+            <li><span class="dot-sm" style="background:#10b981;"></span> Compatible with Python 3.9+ environments</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Severity Standards -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Severity & Status Signals</h2>
+        <p>Standardized output states so engineering teams can triage findings with clarity.</p>
       </div>
 
       <div class="grid-3">
         <div class="card card-top-red">
-          <span class="badge badge-red">Red</span>
-          <h3>High-Severity Findings</h3>
-          <p>Flags critical issues that should be resolved before merging into protected branches.</p>
+          <span class="badge badge-red">Red • Critical</span>
+          <h3>Blocking Findings</h3>
+          <p>Indicates exposed secrets, API tokens, or critical policy violations. Blocks merge checks until remediated.</p>
         </div>
+
         <div class="card card-top-yellow">
-          <span class="badge badge-yellow">Yellow</span>
-          <h3>Warnings</h3>
-          <p>Surfaces non-blocking hygiene or configuration items for team review.</p>
+          <span class="badge badge-yellow">Yellow • Advisory</span>
+          <h3>Configuration Warnings</h3>
+          <p>Highlights non-critical hygiene notices, outdated patterns, or recommended hardening steps for developer review.</p>
         </div>
+
         <div class="card card-top-green">
-          <span class="badge badge-green">Green</span>
-          <h3>Passed Checks</h3>
-          <p>Indicates scanned targets met the expected baseline without critical alerts.</p>
+          <span class="badge badge-green">Green • Verified</span>
+          <h3>Passed Baseline</h3>
+          <p>Confirms all scanned targets cleared Leucent's security checks with zero critical issues detected.</p>
         </div>
       </div>
     </div>
@@ -89,7 +160,7 @@ jobs:
         <img src="Leucent%20Logo.png" alt="Leucent Logo" />
         <span>LEUCENT</span>
       </div>
-      <div>Docs • GitHub Actions Setup</div>
+      <div>Docs • Developer Security Tool</div>
       <div>© 2026 Leucent</div>
     </div>
   </footer>
