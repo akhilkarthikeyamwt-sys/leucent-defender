@@ -3,78 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — Leucent</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Leucent — About</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="brand-bar"></div>
-
-  <header>
-    <div class="container nav-inner">
-      <a href="index.html" class="logo-group">
-        <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
-          <defs>
-            <linearGradient id="gAbout" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ef4444" />
-              <stop offset="50%" stop-color="#f59e0b" />
-              <stop offset="100%" stop-color="#10b981" />
-            </linearGradient>
-          </defs>
-          <path d="M14 14V44C14 48.4183 17.5817 52 22 52H50" stroke="url(#gAbout)" stroke-width="8" stroke-linecap="round" />
-          <path d="M26 38L48 16M48 16H34M48 16V30" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M24 26L34 16" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+  <div class="top-stripe"></div>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0f172a"/>
+          <path d="M12 11V27H28" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 22L28 12M28 12H20M28 12V20" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="11" r="2.5" fill="#ef4444"/>
         </svg>
         <span>LEUCENT</span>
+        <span class="brand-sub">About</span>
       </a>
-
-      <nav class="nav-links">
+      <nav class="links">
         <a href="index.html">Home</a>
         <a href="products.html">Products</a>
         <a href="docs.html">Docs</a>
         <a href="team.html">Team</a>
-        <a href="about.html" class="active">About</a>
+        <a class="active" href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-primary">GitHub</a>
+        <a class="btn btn-dark" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <div class="page-hero">
-    <div class="container">
-      <span class="badge badge-green">OUR MISSION</span>
-      <h1>Making repository security <span class="gradient-text">clear and accessible</span></h1>
-      <p>Leucent builds high-visibility developer tools that catch security issues early without heavy enterprise bloat.</p>
-    </div>
-  </div>
-
-  <section>
-    <div class="container grid-2">
-      <div class="card">
-        <h3>Why We Built Leucent</h3>
-        <p style="margin-bottom: 14px;">Security scanners are often slow, noisy, and buried behind complex dashboards. We designed Leucent around immediate visual clarity—using a bold traffic-light signal system so teams know right away what needs attention.</p>
-        <p>Every tool we ship is lightweight, open-source friendly, and built to run natively inside GitHub workflows.</p>
-      </div>
-
-      <div class="card">
-        <h3>Foundational Team & Organization</h3>
-        <p style="margin-bottom: 18px;">Leucent is maintained by our founding engineering team on GitHub, collaborating openly across security scanning, CI/CD automation, and developer tooling.</p>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="team.html" class="btn btn-primary">Meet the Team →</a>
-          <a href="contact.html" class="btn btn-secondary">Contact Us</a>
-        </div>
-      </div>
+  <section class="banner banner-about">
+    <div class="wrap">
+      <span class="kicker k-green">About Leucent</span>
+      <h1>Bright, practical <span class="grad-text">security tooling</span></h1>
+      <p class="lead">Built to make repository checks fast, readable, and easy to adopt.</p>
     </div>
   </section>
 
-  <footer>
-    <div class="container footer-inner">
-      <div style="font-weight: 700; color: var(--text-primary);">LEUCENT</div>
-      <div>Automated Security & Developer Tooling</div>
-      <div>© 2026 Leucent. All rights reserved.</div>
+  <section class="sec">
+    <div class="wrap grid-2">
+      <div class="box"><h3>Our Approach</h3><p>Keep security checks lightweight and clear—using red, yellow, and green signals so developers see what matters immediately.</p></div>
+      <div class="box"><h3>Repository Home</h3><p>All active scanner code and action definitions live in <code>leucent-defender</code>.</p></div>
     </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-row"><strong>LEUCENT</strong><span>About</span><span>© 2026 Leucent</span></div>
   </footer>
 </body>
 </html>
