@@ -3,63 +3,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leucent — Docs</title>
+  <title>Leucent — Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="top-stripe"></div>
-  <header class="nav">
-    <div class="wrap nav-row">
-      <a class="brand" href="index.html">
-        <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
-          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0f172a"/>
-          <path d="M12 11V27H28" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18 22L28 12M28 12H20M28 12V20" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="12" cy="11" r="2.5" fill="#ef4444"/>
-        </svg>
+  <div class="top-bar"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="Leucent%20Logo.png" alt="Leucent Logo" />
         <span>LEUCENT</span>
-        <span class="brand-sub">Docs</span>
+        <span class="page-tag">Docs</span>
       </a>
-      <nav class="links">
+      <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="products.html">Products</a>
-        <a class="active" href="docs.html">Docs</a>
+        <a class="active-docs" href="docs.html">Docs</a>
         <a href="team.html">Team</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a class="btn btn-dark" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <section class="banner banner-docs">
-    <div class="wrap">
-      <span class="kicker k-green">Documentation</span>
-      <h1>Quickstart <span class="grad-text">Guide</span></h1>
-      <p class="lead">Add a GitHub Actions workflow to run <code>leucent-defender</code> on pushes and pull requests.</p>
+  <section class="page-hero hero-docs">
+    <div class="container">
+      <span class="badge badge-green">Docs • Integration Guide</span>
+      <h1>Run <span class="grad-text">leucent-defender</span> in CI</h1>
+      <p class="lead">Add a GitHub Actions workflow file to scan pushes and pull requests automatically.</p>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="box">
-        <h3>.github/workflows/defender.yml</h3>
-        <p>Drop this into any repository to trigger checks automatically:</p>
+  <section class="section">
+    <div class="container">
+      <div class="card card-top-green" style="margin-bottom:28px;">
+        <h3>GitHub Actions Workflow</h3>
+        <p>Create <code>.github/workflows/leucent.yml</code> in your target repository:</p>
         <pre>name: Leucent Defender
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
 jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: akhilkarthikeyamwt-sys/leucent-defender@main</pre>
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Leucent Defender
+        uses: akhilkarthikeyamwt-sys/leucent-defender@main</pre>
+      </div>
+
+      <div class="grid-3">
+        <div class="card card-top-red">
+          <span class="badge badge-red">Red</span>
+          <h3>High-Severity Findings</h3>
+          <p>Flags critical issues that should be resolved before merging into protected branches.</p>
+        </div>
+        <div class="card card-top-yellow">
+          <span class="badge badge-yellow">Yellow</span>
+          <h3>Warnings</h3>
+          <p>Surfaces non-blocking hygiene or configuration items for team review.</p>
+        </div>
+        <div class="card card-top-green">
+          <span class="badge badge-green">Green</span>
+          <h3>Passed Checks</h3>
+          <p>Indicates scanned targets met the expected baseline without critical alerts.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="wrap footer-row"><strong>LEUCENT</strong><span>Docs</span><span>© 2026 Leucent</span></div>
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img src="Leucent%20Logo.png" alt="Leucent Logo" />
+        <span>LEUCENT</span>
+      </div>
+      <div>Docs • GitHub Actions Setup</div>
+      <div>© 2026 Leucent</div>
+    </div>
   </footer>
 </body>
 </html>
