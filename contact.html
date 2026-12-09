@@ -4,65 +4,96 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leucent — Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="top-stripe"></div>
-  <header class="nav">
-    <div class="wrap nav-row">
-      <a class="brand" href="index.html">
-        <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
-          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0f172a"/>
-          <path d="M12 11V27H28" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18 22L28 12M28 12H20M28 12V20" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="12" cy="11" r="2.5" fill="#ef4444"/>
-        </svg>
+  <div class="top-bar"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="Leucent%20Logo.png" alt="Leucent Logo" />
         <span>LEUCENT</span>
-        <span class="brand-sub">Contact</span>
+        <span class="page-tag">Contact</span>
       </a>
-      <nav class="links">
+      <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="products.html">Products</a>
         <a href="docs.html">Docs</a>
         <a href="team.html">Team</a>
         <a href="about.html">About</a>
-        <a class="active" href="contact.html">Contact</a>
-        <a class="btn btn-dark" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">GitHub</a>
+        <a class="active-contact" href="contact.html">Contact</a>
+        <a class="btn btn-primary" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <section class="banner banner-contact">
-    <div class="wrap">
-      <span class="kicker k-green">Contact</span>
-      <h1>Reach the <span class="grad-text">Leucent Team</span></h1>
-      <p class="lead">Questions, feedback, or issues around <code>leucent-defender</code>.</p>
+  <section class="page-hero hero-contact">
+    <div class="container">
+      <span class="badge badge-green">Contact • Get in Touch</span>
+      <h1>Connect with <span class="grad-text">Leucent</span></h1>
+      <p class="lead">Share feedback, report issues, or reach out about <code>leucent-defender</code>.</p>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap grid-2">
-      <div class="box">
-        <h3>Send a Note</h3>
-        <form onsubmit="event.preventDefault(); document.getElementById('done').style.display='block'; this.reset();">
-          <div class="field"><label>Name</label><input type="text" required placeholder="Your name" /></div>
-          <div class="field"><label>Email</label><input type="email" required placeholder="you@example.com" /></div>
-          <div class="field"><label>Message</label><textarea required placeholder="How can we help?"></textarea></div>
-          <button class="btn btn-dark" type="submit">Send Message</button>
-          <p id="done" style="display:none; margin-top:12px; color:#047857; font-weight:700;">Note recorded locally. You can also open an issue on GitHub.</p>
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card card-top-green">
+        <h3>Send a Message</h3>
+        <form onsubmit="event.preventDefault(); document.getElementById('sent-msg').style.display='block'; this.reset();">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" type="text" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="topic">Topic</label>
+            <select id="topic">
+              <option>leucent-defender & GitHub Action</option>
+              <option>Scan Rules & Feedback</option>
+              <option>Founding Team</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" required placeholder="Write your message here..."></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+          <p id="sent-msg" style="display:none; margin-top:12px; color:#047857; font-weight:700;">
+            Form submitted locally. For direct repository tracking, open an issue on GitHub.
+          </p>
         </form>
       </div>
-      <div class="box">
-        <h3>GitHub</h3>
-        <p style="margin-bottom:14px;">Track commits, issues, and releases directly in the repository.</p>
-        <a class="btn btn-light" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">Open Repository</a>
+
+      <div class="card card-top-yellow">
+        <h3>Repository & Channels</h3>
+        <p style="margin-bottom:16px;">Follow updates, file issues, or inspect workflow files directly on GitHub.</p>
+        <ul class="feature-list">
+          <li><span class="dot-sm" style="background:#ef4444;"></span> Repo: <code>leucent-defender</code></li>
+          <li><span class="dot-sm" style="background:#f59e0b;"></span> Core files: <code>scanner.py</code> & <code>action.yml</code></li>
+          <li><span class="dot-sm" style="background:#10b981;"></span> Live preview: <code>https://akhilkarthikeyamwt-sys.github.io/leucent-defender/</code></li>
+        </ul>
+        <a class="btn btn-secondary" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">Open GitHub Repository</a>
       </div>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="wrap footer-row"><strong>LEUCENT</strong><span>Contact</span><span>© 2026 Leucent</span></div>
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img src="Leucent%20Logo.png" alt="Leucent Logo" />
+        <span>LEUCENT</span>
+      </div>
+      <div>Contact • Leucent</div>
+      <div>© 2026 Leucent</div>
+    </div>
   </footer>
 </body>
 </html>
