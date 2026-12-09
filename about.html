@@ -4,34 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About — Leucent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="brand-bar"></div>
+
   <header>
     <div class="container nav-inner">
       <a href="index.html" class="logo-group">
         <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
           <defs>
-            <linearGradient id="g3" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+            <linearGradient id="gAbout" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#ef4444" />
               <stop offset="50%" stop-color="#f59e0b" />
               <stop offset="100%" stop-color="#10b981" />
             </linearGradient>
           </defs>
-          <path d="M14 14V44C14 48.4183 17.5817 52 22 52H50" stroke="url(#g3)" stroke-width="8" stroke-linecap="round" />
+          <path d="M14 14V44C14 48.4183 17.5817 52 22 52H50" stroke="url(#gAbout)" stroke-width="8" stroke-linecap="round" />
           <path d="M26 38L48 16M48 16H34M48 16V30" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
           <path d="M24 26L34 16" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
         </svg>
         <span>LEUCENT</span>
       </a>
+
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="products.html">Products</a>
         <a href="docs.html">Docs</a>
+        <a href="team.html">Team</a>
         <a href="about.html" class="active">About</a>
-        <a href="https://github.com" target="_blank" class="btn btn-primary">GitHub</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-primary">GitHub</a>
       </nav>
     </div>
   </header>
@@ -54,8 +60,11 @@
 
       <div class="card">
         <h3>Foundational Team & Organization</h3>
-        <p style="margin-bottom: 16px;">Leucent is maintained by our core engineering team on GitHub, collaborating openly across security scanning, CI/CD automation, and developer tooling.</p>
-        <a href="https://github.com" target="_blank" class="btn btn-primary">Visit Leucent on GitHub →</a>
+        <p style="margin-bottom: 18px;">Leucent is maintained by our founding engineering team on GitHub, collaborating openly across security scanning, CI/CD automation, and developer tooling.</p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="team.html" class="btn btn-primary">Meet the Team →</a>
+          <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+        </div>
       </div>
     </div>
   </section>
