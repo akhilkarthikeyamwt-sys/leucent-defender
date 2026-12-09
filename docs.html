@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — Leucent</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="brand-bar"></div>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo-group">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="g2" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ef4444" />
+              <stop offset="50%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+          </defs>
+          <path d="M14 14V44C14 48.4183 17.5817 52 22 52H50" stroke="url(#g2)" stroke-width="8" stroke-linecap="round" />
+          <path d="M26 38L48 16M48 16H34M48 16V30" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M24 26L34 16" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <span>LEUCENT</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="docs.html" class="active">Docs</a>
+        <a href="about.html">About</a>
+        <a href="https://github.com" target="_blank" class="btn btn-primary">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="container">
+      <span class="badge badge-yellow">QUICKSTART GUIDE</span>
+      <h1>Integrating <span class="gradient-text">leucent-defender</span></h1>
+      <p>Add automated repository scanning to any GitHub repository in under two minutes using our native GitHub Action.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="card" style="margin-bottom: 28px;">
+        <h3>1. Create a GitHub Actions Workflow</h3>
+        <p>Inside the repository you want to protect, create a new file at <code>.github/workflows/leucent-defender.yml</code> and paste the configuration below:</p>
+        <pre>name: Leucent Defender Scan
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Leucent Defender
+        uses: Leucent-HQ/leucent-defender@main
+        with:
+          target-path: "."
+          fail-on-warning: "false"</pre>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-red">RED • CRITICAL</span>
+          <h3>Blocking Alerts</h3>
+          <p>Triggered when exposed API keys, private tokens, or critical injection vulnerabilities are detected. Fails the CI check immediately.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-yellow">YELLOW • WARNING</span>
+          <h3>Advisory Notices</h3>
+          <p>Flags outdated dependencies, weak configurations, or non-standard permissions without blocking urgent hotfixes unless strict mode is enabled.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-green">GREEN • VERIFIED</span>
+          <h3>Clean Build</h3>
+          <p>Confirms all scanned files passed static checks and secret audits, clearing the pull request for safe merging.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div style="font-weight: 700; color: var(--text-primary);">LEUCENT</div>
+      <div>Automated Security & Developer Tooling</div>
+      <div>© 2026 Leucent. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
