@@ -3,106 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentation — Leucent</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Leucent — Docs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="brand-bar"></div>
-  <header>
-    <div class="container nav-inner">
-      <a href="index.html" class="logo-group">
-        <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
-          <defs>
-            <linearGradient id="g2" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ef4444" />
-              <stop offset="50%" stop-color="#f59e0b" />
-              <stop offset="100%" stop-color="#10b981" />
-            </linearGradient>
-          </defs>
-          <path d="M14 14V44C14 48.4183 17.5817 52 22 52H50" stroke="url(#g2)" stroke-width="8" stroke-linecap="round" />
-          <path d="M26 38L48 16M48 16H34M48 16V30" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M24 26L34 16" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+  <div class="top-stripe"></div>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0f172a"/>
+          <path d="M12 11V27H28" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 22L28 12M28 12H20M28 12V20" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="11" r="2.5" fill="#ef4444"/>
         </svg>
         <span>LEUCENT</span>
+        <span class="brand-sub">Docs</span>
       </a>
-      <nav class="nav-links">
+      <nav class="links">
         <a href="index.html">Home</a>
         <a href="products.html">Products</a>
-        <a href="docs.html" class="active">Docs</a>
+        <a class="active" href="docs.html">Docs</a>
         <a href="team.html">Team</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-primary">GitHub</a>
+        <a class="btn btn-dark" href="https://github.com/akhilkarthikeyamwt-sys/leucent-defender" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <div class="page-hero">
-    <div class="container">
-      <span class="badge badge-yellow">QUICKSTART GUIDE</span>
-      <h1>Integrating <span class="gradient-text">leucent-defender</span></h1>
-      <p>Add automated repository scanning to any GitHub repository in under two minutes using our native GitHub Action.</p>
+  <section class="banner banner-docs">
+    <div class="wrap">
+      <span class="kicker k-green">Documentation</span>
+      <h1>Quickstart <span class="grad-text">Guide</span></h1>
+      <p class="lead">Add a GitHub Actions workflow to run <code>leucent-defender</code> on pushes and pull requests.</p>
     </div>
-  </div>
+  </section>
 
-  <section>
-    <div class="container">
-      <div class="card" style="margin-bottom: 28px;">
-        <h3>1. Create a GitHub Actions Workflow</h3>
-        <p>Inside the repository you want to protect, create a new file at <code>.github/workflows/leucent-defender.yml</code> and paste the configuration below:</p>
-        <pre>name: Leucent Defender Scan
-
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-
+  <section class="sec">
+    <div class="wrap">
+      <div class="box">
+        <h3>.github/workflows/defender.yml</h3>
+        <p>Drop this into any repository to trigger checks automatically:</p>
+        <pre>name: Leucent Defender
+on: [push, pull_request]
 jobs:
-  security-scan:
+  scan:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Run Leucent Defender
-        uses: Leucent-HQ/leucent-defender@main
-        with:
-          target-path: "."
-          fail-on-warning: "false"</pre>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <span class="badge badge-red">RED • CRITICAL</span>
-          <h3>Blocking Alerts</h3>
-          <p>Triggered when exposed API keys, private tokens, or critical injection vulnerabilities are detected. Fails the CI check immediately.</p>
-        </div>
-
-        <div class="card">
-          <span class="badge badge-yellow">YELLOW • WARNING</span>
-          <h3>Advisory Notices</h3>
-          <p>Flags outdated dependencies, weak configurations, or non-standard permissions without blocking urgent hotfixes unless strict mode is enabled.</p>
-        </div>
-
-        <div class="card">
-          <span class="badge badge-green">GREEN • VERIFIED</span>
-          <h3>Clean Build</h3>
-          <p>Confirms all scanned files passed static checks and secret audits, clearing the pull request for safe merging.</p>
-        </div>
+      - uses: actions/checkout@v4
+      - uses: akhilkarthikeyamwt-sys/leucent-defender@main</pre>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="container footer-inner">
-      <div style="font-weight: 700; color: var(--text-primary);">LEUCENT</div>
-      <div>Automated Security & Developer Tooling</div>
-      <div>© 2026 Leucent. All rights reserved.</div>
-    </div>
+  <footer class="footer">
+    <div class="wrap footer-row"><strong>LEUCENT</strong><span>Docs</span><span>© 2026 Leucent</span></div>
   </footer>
 </body>
 </html>
